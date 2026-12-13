@@ -30,3 +30,4 @@ specifying it now, so they are tracked here as the v1 boundary.
   here for tracking.
 - When any of these is taken up, move it out of this file and into the relevant
   spec's resolved-decisions list.
+- R6, R7 and R8 have tasks in [TASKS.md](../TASKS.md).

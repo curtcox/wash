@@ -275,6 +275,8 @@ Never spec'd: `term` (host/OS-specific).
 
 ## 9. Sequencing summary
 
+Progress is tracked in [TASKS.md](../TASKS.md); phases 1–5 are done.
+
 `§2 prerequisites` → `Phase 1 skeleton` → `Phase 2 notebook` →
 `Phase 3 resolution/explain/help` → `Phase 4 authoring/mutation` →
 `Phase 5 packaging/posture` → (`Phase 6 deferred`). Track B runs in parallel and

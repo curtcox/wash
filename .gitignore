@@ -48,7 +48,8 @@ Thumbs.db
 .cursor/
 
 # Local tool configuration
-.claude/
+.claude/*
+!.claude/settings.json
 
 # wash conformance harness
 # Mechanical exit0..exit255 templates in roots/_lib (trivial printf+exit scripts).
