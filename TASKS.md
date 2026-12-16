@@ -33,18 +33,25 @@ Every implementation passes the conformance harness through its own adapter in `
 
 From specs/audit.md. R1–R6 are deliberate v1 boundaries; R7 and R8 are gaps in the text.
 
-- [ ] R7: specify case sensitivity of command names and file lookups on case-insensitive filesystems ^spec-r7 needs:decide who:curt
-- [ ] R8: resolve §9.5's contradiction about HEAD for an explicit `methods` list with GET but not HEAD ^spec-r8 needs:decide who:curt
+- [ ] R7: specify case sensitivity of command names and file lookups on case-insensitive filesystems ^spec-r7 needs:python,go,dart
+  Owner 2026-12-16 (asked in session): always case-sensitive, on every filesystem. Add the clause and vectors, then bring implementations into line
+- [ ] R8: resolve §9.5's contradiction about HEAD for an explicit `methods` list with GET but not HEAD ^spec-r8 needs:python,go,dart
   Then add the clause and vectors, and bring every implementation into line.
+  Owner 2026-12-16 (asked in session): GET always implies HEAD; remove the sentence in §9.5 that lets a methods list suppress it
 
 ## Web UI
 
 From docs/ui-implementation-plan.md. Track A shipped as a drop-in bundle in `ui/`.
 
 - [x] Phases 1–5: skeleton, notebook and tree, name resolution and explain, mutation and authoring, packaging and polish ^ui-v1 done:2026-06-28
-- [ ] Track B: standardize `explain` (runtime.md §16.8, audit R6): conventional name and JSON output schema, with clauses and vectors ^explain-spec needs:decide who:curt
-- [ ] Track B: promote the `X-WebShell-*` headers from suggested to required (§11), with clauses and vectors ^headers-required needs:decide who:curt
-- [ ] Phase 6 (post-v1): ask-wash assistant, tree search, inline provenance, multi-target names, in-browser terminal, multi-root switcher, CLI paste box ^ui-phase6 needs:decide who:curt
+- [ ] Track B: standardize `explain` (runtime.md §16.8, audit R6): conventional name and JSON output schema, with clauses and vectors ^explain-spec needs:python,go,dart
+  Owner 2026-12-16 (asked in session): yes, required
+- [ ] Track B: promote the `X-WebShell-*` headers from suggested to required (§11), with clauses and vectors ^headers-required needs:python,go,dart
+  Owner 2026-12-16 (asked in session): yes, required
+- [x] Phase 6 (post-v1): ask-wash assistant, tree search, inline provenance, multi-target names, in-browser terminal, multi-root switcher, CLI paste box ^ui-phase6 needs:decide who:curt done:2026-12-16
+  Owner 2026-12-16 (asked in session): tree search and the CLI paste box only; the other five stay deferred
+- [ ] Full-tree search in the web UI ^ui-tree-search needs:js
+- [ ] Paste box that turns a command line into a URL ^ui-paste-box needs:js
 
 ## Guide
 
