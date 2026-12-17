@@ -10,7 +10,7 @@ import os
 import shutil
 import stat
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 # Install-record / marker grammar (§5.2).
@@ -19,7 +19,17 @@ RECORD_VERSION = 1
 
 # Recognized command-metadata fields (pipeline_parsing.md §5.6 / runtime.md §7.3).
 META_FIELDS = frozenset(
-    "arity input output methods mime mutates parse-mode stderr exit".split()
+    [
+        "arity",
+        "input",
+        "output",
+        "methods",
+        "mime",
+        "mutates",
+        "parse-mode",
+        "stderr",
+        "exit",
+    ]
 )
 
 DEFAULT_BIN_DIR = "bin"
@@ -77,7 +87,7 @@ def _atomic_write(target: Path, text: str, *, executable: bool = False) -> None:
 
 
 def _record_line(name: str, host: str, origin: str) -> str:
-    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ts = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     return (
         f"{MARKER}{RECORD_VERSION} name={name} host={host} "
         f"origin={origin} installed={ts}"

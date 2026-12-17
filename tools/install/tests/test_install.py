@@ -81,7 +81,7 @@ def test_install_wrapper_execs_to_host(root: Path, host_cmd: Path):
     # The wrapper actually runs the host command.
     import subprocess
 
-    out = subprocess.run([str(wrapper)], capture_output=True, text=True)
+    out = subprocess.run([str(wrapper)], check=False, capture_output=True, text=True)
     assert out.stdout.strip() == "hi"
 
 
