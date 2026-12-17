@@ -8,8 +8,7 @@ const String bindHost = '127.0.0.1';
 void main(List<String> arguments) async {
   final parser = ArgParser()
     ..addOption('root', help: 'project root directory', mandatory: true)
-    ..addOption('port',
-        help: 'TCP port (0 = ephemeral)', defaultsTo: '0');
+    ..addOption('port', help: 'TCP port (0 = ephemeral)', defaultsTo: '0');
 
   ArgResults args;
   try {

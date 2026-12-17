@@ -76,26 +76,22 @@ void main() {
 
   group('percentDecodeSegment', () {
     test('decodes percent-encoded chars', () {
-      expect(
-          percentDecodeSegment('foo%20bar', forFilesystem: false),
+      expect(percentDecodeSegment('foo%20bar', forFilesystem: false),
           equals('foo bar'));
     });
 
     test('decodes slash for non-filesystem', () {
       expect(
-          percentDecodeSegment('a%2Fb', forFilesystem: false),
-          equals('a/b'));
+          percentDecodeSegment('a%2Fb', forFilesystem: false), equals('a/b'));
     });
 
     test('throws PathSegmentError for decoded slash in filesystem mode', () {
-      expect(
-          () => percentDecodeSegment('a%2Fb', forFilesystem: true),
+      expect(() => percentDecodeSegment('a%2Fb', forFilesystem: true),
           throwsA(isA<PathSegmentError>()));
     });
 
     test('throws PathSegmentError for decoded NUL in filesystem mode', () {
-      expect(
-          () => percentDecodeSegment('a%00b', forFilesystem: true),
+      expect(() => percentDecodeSegment('a%00b', forFilesystem: true),
           throwsA(isA<PathSegmentError>()));
     });
   });

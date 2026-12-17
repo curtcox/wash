@@ -77,6 +77,7 @@ build-dart:
 	cd impls/dart && dart pub get && dart compile exe bin/wash_server.dart -o bin/wash-server
 
 lint-dart:
+	cd impls/dart && dart pub get
 	dart analyze impls/dart
 	dart format --output=none --set-exit-if-changed impls/dart
 
